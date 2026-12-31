@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Rescue Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8f1;--card:#fff;--ink:#14261c;--soft:#526358;--line:#d5dfd3;--deep:#123f2b;--on:#f5f8f1;--sun:#f4b72f;--red:#b83a16}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1a13;--card:#17271d;--ink:#eaf2e8;--soft:#a9bcad;--line:#2d4234;--deep:#1d5239;--red:#ff8a66}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque','Noto Sans Devanagari',system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:12px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-right:16px;font-size:15px}
+header{background:var(--deep);color:var(--on);padding:64px 0 48px}
+h1{font-size:clamp(2.5rem,8vw,5.2rem);line-height:1;font-weight:800;max-width:13ch;letter-spacing:-.02em}
+header p{max-width:52ch;margin:20px 0 28px;font-size:1.15rem}
+.btn{display:inline-block;border:2px solid var(--sun);background:var(--sun);color:#14261c;font:inherit;font-weight:600;padding:11px 22px;border-radius:40px;cursor:pointer;text-decoration:none}
+.btn.alt{background:none;color:var(--on);margin-left:6px}
+.route{position:relative;display:flex;justify-content:space-between;margin-top:56px;border-top:3px dashed #ffffff66;padding-top:16px;font-weight:600}
+.dot{position:absolute;top:-13px;left:0;width:23px;height:23px;border-radius:50%;background:var(--sun);animation:go 5s ease-in-out infinite}
+@keyframes go{50%{left:calc(50% - 11px)}90%,100%{left:calc(100% - 23px)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+section{padding:64px 0 8px}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.1;margin-bottom:24px}
+h3{font-size:1.2rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.grid>div{border-top:4px solid var(--sun);padding-top:14px}
+p.s,.grid p,small{color:var(--soft)}
+ol{list-style:none;padding:0;counter-reset:n}
+.why li{counter-increment:n;padding:12px 0;border-bottom:1px solid var(--line)}
+.why li::before{content:"Why " counter(n);display:inline-block;width:72px;font-weight:800;color:var(--red)}
+.root{background:var(--sun);color:#14261c;padding:18px 20px;border-radius:12px;margin-top:18px;font-weight:600}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;font-size:.95rem;padding:9px 16px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);color:var(--on)}
+#panel{margin:20px 0;min-height:150px}
+label{display:block;font-weight:600;font-size:.9rem}
+input{display:block;width:100%;margin:4px 0 12px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ticket{border:2px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:.72rem;text-align:center}
+.track li{border-top:6px solid var(--line);padding-top:6px;color:var(--soft)}
+.track li.on{border-color:var(--sun);color:var(--ink);font-weight:600}
+footer{background:var(--deep);color:var(--on);padding:48px 0 calc(40px + env(safe-area-inset-bottom,0px));margin-top:64px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{position:relative;overflow:hidden}
+header .w{position:relative}
+h1,header p,header .btn{animation:up .8s backwards}
+header p{animation-delay:.2s}
+header .btn{animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.f{position:absolute;font-size:2.4rem;opacity:.4;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-24px) rotate(14deg)}}
+.dot{top:-26px;width:auto;height:auto;background:none;border-radius:0;font-size:30px;line-height:1}
+.ic{display:inline-block;font-size:2.6rem;animation:float 2.5s ease-in-out infinite alternate}
+.btn,.tabs button,.grid>div{transition:transform .25s}
+.btn:hover,.tabs button:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.95)}
+.js .rv{opacity:0}
+.js .rv.in{opacity:1;animation:up .7s backwards;animation-delay:var(--d)}
+.grid>div:hover{transform:translateY(-6px)}
+.slide{animation:up .4s}
+.track li.new{animation:pop .7s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.c{position:fixed;top:-50px;font-size:1.8rem;pointer-events:none;z-index:5;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--deep);padding:28px 16px;position:relative;overflow:hidden}
+.box{position:relative;width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:28px 22px;text-align:center;animation:up .8s backwards}
+.box label{text-align:left}
+.box h1{font-size:2rem;max-width:none}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.roles button{font:inherit;font-weight:600;font-size:.9rem;padding:12px 4px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);cursor:pointer;transition:transform .25s}
+.roles span{display:block;font-size:2rem}
+.roles button[aria-pressed=true]{border-color:var(--sun);background:var(--sun);color:#14261c;transform:translateY(-4px)}
+.box .btn{width:100%}
+.link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+.dash{max-width:560px;margin:auto;padding:28px 16px}
+.upd{padding-left:18px;list-style:disc;color:var(--soft)}
+.dash{max-width:520px;margin:auto;padding:0;min-height:100vh}
+.hero2{background:var(--deep);color:var(--on);padding:28px 20px 56px;border-radius:0 0 28px 28px;animation:up .6s backwards}
+.hero2 h2{margin:0;font-size:2rem}
+.hero2 p{margin-top:8px;opacity:.85}
+.chip{display:inline-block;background:var(--sun);color:#14261c;font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:20px;margin-top:8px}
+.body{padding:0 16px 110px;margin-top:-34px}
+.steps{display:flex;list-style:none;padding:14px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #0002}
+.steps li{flex:1;text-align:center;font-size:.7rem;color:var(--soft)}
+.steps b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:50%;background:var(--line);filter:grayscale(1);font-weight:400}
+.steps li.on b{background:var(--sun);filter:none}
+.steps li.now b{animation:beat 1.4s infinite}
+.steps li.on{color:var(--ink);font-weight:600}
+@keyframes beat{50%{transform:scale(1.15)}}
+.ticket{margin-top:16px;border:1px solid var(--line);border-left:6px solid var(--sun);background:var(--card);border-radius:16px;padding:16px;display:grid;gap:4px;animation:up .5s backwards}
+.ticket .big{font-size:2.4rem}
+.ticket strong{font-size:1.3rem}
+.pill{justify-self:start;margin-top:6px;background:var(--deep);color:var(--on);padding:4px 12px;border-radius:20px;font-size:.85rem;font-weight:600}
+.turn{margin-top:16px;background:var(--card);border:2px solid var(--sun);border-radius:16px;padding:16px;animation:up .5s backwards}
+.turn strong{display:block;margin-bottom:8px}
+.turn .btn{width:100%;margin-top:8px}
+.wait{display:flex;gap:10px;align-items:center;margin-top:16px;padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;color:var(--soft)}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--sun);animation:wave 1.2s infinite}
+@keyframes wave{50%{transform:scale(1.6);opacity:.5}}
+.done{margin-top:16px;padding:16px;border-radius:14px;background:var(--sun);color:#14261c;font-weight:600;text-align:center}
+.muted{color:var(--soft)}
+.tl{list-style:none;margin-top:12px;padding-left:16px;border-left:3px solid var(--sun)}
+.how{margin-top:12px;padding-left:20px;list-style:decimal}
+.tl li,.how li{padding:6px 0}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:3}
+.bar button{flex:1;background:none;border:0;font:inherit;color:var(--soft);padding:6px;cursor:pointer;border-radius:12px}
+.bar span{display:block;font-size:1.4rem}
+.bar button[aria-pressed=true]{color:var(--ink);background:var(--bg);font-weight:600}
+#err{min-height:1.4em;color:var(--red);font-size:.9rem}
+#err.ok{color:#1f8a4c}
+.hero2{background:linear-gradient(135deg,var(--deep),#1f7a4c)}
+#login{background:radial-gradient(circle at 20% 15%,#1f7a4c,var(--deep) 60%)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 6px 20px #0002}
+.tiles b{display:block;font-size:1.8rem;color:var(--red)}
+.tiles span{font-size:.75rem;color:var(--soft)}
+.sec{margin-top:24px}
+.big2{font-size:1.25rem;font-weight:800}
+.steps.mini{background:none;border:0;box-shadow:none;padding:8px 0 0}
+.mini b{width:28px;height:28px;font-size:.8rem}
+.ticket .btn{margin-top:8px}
+.ticket,.turn{animation:none}
+#app{--a1:#123f2b;--a2:#1f7a4c;--ac:#f4b72f}
+#app[data-role=NGO]{--a1:#0e3554;--a2:#1b6ca8;--ac:#7fd1ff}
+#app[data-role=Volunteer]{--a1:#6b2d0c;--a2:#d9822b;--ac:#ffd27a}
+.hero2{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a1),var(--a2));padding:30px 22px 64px}
+.hero2::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#ffffff33,transparent 70%)}
+.hero2 small{display:block;opacity:.85}
+.avatar{float:right;position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;background:var(--ac);color:#14261c;box-shadow:0 0 0 4px #ffffff33}
+.chip{background:var(--ac)}
+.body{padding:0 16px 120px}
+.tiles div{border-radius:20px;box-shadow:0 10px 30px #00000026}
+.tiles b{color:var(--a2)}
+.ticket{border:1px solid var(--line);border-left:0;border-radius:22px;padding:16px 16px 16px 20px;gap:12px;box-shadow:0 10px 30px #0000001f;position:relative;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--a2),var(--ac))}
+.row{display:flex;align-items:center;gap:12px}
+.row>div:nth-child(2){flex:1}
+.row strong{display:block;font-size:1.15rem}
+.badge{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--ac),#ffffff55)}
+.pill{margin:0;background:var(--a2);color:#fff;font-size:.75rem;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.8rem}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--a2),var(--ac))}
+#app .btn{background:linear-gradient(135deg,var(--ac),#ffe9a8);border-color:transparent;color:#14261c;box-shadow:0 6px 16px #0003}
+.ticket .btn{width:100%}
+.turn{border:0;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-radius:22px;box-shadow:0 12px 30px #0003}
+.turn label{color:#fff}
+.turn input{background:#ffffff1f;border-color:#ffffff40;color:#fff}
+.turn input::placeholder{color:#ffffffaa}
+.empty{text-align:center;padding:22px;border:2px dashed var(--line);border-radius:20px;color:var(--soft)}
+.empty span{font-size:2rem}
+.bar{left:0;right:0;margin:0 auto;transform:none;width:calc(100% - 24px);max-width:496px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 30px #0003;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px)}
+.bar button{border-radius:20px}
+.bar button[aria-pressed=true]{background:var(--a2);color:#fff}
+.tl{border-left-color:var(--a2)}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:90%;background:var(--deep);color:#fff;padding:10px 18px;border-radius:30px;box-shadow:0 10px 30px #0004;z-index:9;font-weight:600;animation:up .4s}
+.lgs{display:inline-flex;gap:4px;align-items:center}
+.box .lgs{display:flex;justify-content:flex-end}
+.lg{font:inherit;font-weight:600;font-size:.8rem;padding:3px 10px;border-radius:20px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.lg[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14261c}
+.fx>*{animation:up .55s backwards}
+.fx .prog i{animation:grow .9s .25s backwards}
+@keyframes grow{from{width:0}}
+.mini-route{position:relative;display:flex;justify-content:space-between;margin:16px 8px 4px;border-top:3px dashed var(--line);padding-top:10px;font-size:1.5rem}
+.body{position:relative;z-index:1}
+nav .w{flex-wrap:nowrap;align-items:center;gap:8px}
+nav strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
+nav .link{white-space:nowrap;flex-shrink:0;font-size:.9rem}
+nav .lgs{flex-shrink:0}
+nav .lg{padding:2px 8px;font-size:.75rem;white-space:nowrap}
+.reg{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:8px;box-shadow:0 10px 30px #0000001f}
+.reg small{color:var(--soft)}
+</style>
+</head>
+<body>
+<div id="login">
+<span class="f" style="left:8%;top:6%">🍱</span><span class="f" style="right:8%;top:10%;animation-delay:1s">🥗</span><span class="f" style="left:10%;bottom:6%;animation-delay:2s">🍞</span><span class="f" style="right:10%;bottom:8%">🍲</span>
+<div class="box">
+<div class="lgs"></div>
+<h1>Food Rescue Connect</h1>
+<p>Less waste, more meals.</p>
+<div class="mini-route" aria-hidden="true"><span class="dot">🍱</span><span>🏨</span><span>🛵</span><span>🏠</span></div>
+<h3 id="ttl">Create your account</h3>
+<div class="roles" id="roles"></div>
+<label>Email<input id="name" type="email" autocomplete="off"></label>
+<label id="nm">Your name<input id="fn" autocomplete="off"></label>
+<label>Password<input id="pass" type="password" autocomplete="off"></label>
+<p id="err" role="alert"></p>
+<button class="btn" id="go">Create account</button><br><br>
+<button class="link" id="mode">Already have an account? Login</button><br>
+<button class="link" onclick="show('about')">About the project</button>
+</div></div>
+
+<div id="app" hidden>
+<nav><div class="w"><strong>Food Rescue Connect</strong><span class="lgs"></span><button class="link" onclick="out()">Logout</button></div></nav>
+<div class="dash" id="panel" aria-live="polite"></div>
+</div>
+
+<div id="about" hidden>
+<nav><div class="w"><strong>About the project</strong><span class="lgs"></span><button class="link" onclick="show('login')">Back to login</button></div></nav>
+<main class="w">
+<section id="problem"><h2>The problem</h2>
+<div class="grid">
+<div><b class="ic">🍲</b><h3>Extra food</h3><p>Left over at hotels and events.</p></div>
+<div><b class="ic">🙋</b><h3>Missed meals</h3><p>Many people still go without.</p></div>
+<div><b class="ic">🔗</b><h3>No connection</h3><p>No easy way to coordinate.</p></div>
+</div></section>
+
+<section><h2>5 Whys</h2>
+<ol class="why">
+<li>Food is not collected in time</li>
+<li>Donors can’t find recipients</li>
+<li>Contacts and needs are hard to get</li>
+<li>Messages are scattered</li>
+<li>No shared local system</li>
+</ol>
+<p class="root">Root cause: no timely coordination platform.</p></section>
+
+<section id="process"><h2>Our design thinking process</h2>
+<div class="grid">
+<div><h3>1. Empathise</h3><p>Understand donor and NGO needs.</p></div>
+<div><h3>2. Define</h3><p>Identify waste and coordination gaps.</p></div>
+<div><h3>3. Ideate</h3><p>Plan a three-role food sharing app.</p></div>
+<div><h3>4. Prototype</h3><p>Sketch login screens and dashboards.</p></div>
+<div><h3>5. Test (planned)</h3><p>Collect feedback and improve the app.</p></div>
+</div><br>
+<p class="s">Prepared so far: problem statement, empathy map, persona, user journey and fishbone diagram.</p></section>
+
+<section><h2>What the app will include</h2>
+<div class="grid">
+<div><h3>Role-based login</h3><p>Separate accounts and verified profiles.</p></div>
+<div><h3>Listing and matching</h3><p>Quantity, location, food type and requests.</p></div>
+<div><h3>Maps and tracking</h3><p>Nearby matches, directions and delivery status.</p></div>
+<div><h3>Chat and alerts</h3><p>Pickup updates and help for delays.</p></div>
+<div><h3>Food safety</h3><p>Records of preparation time and allergens.</p></div>
+<div><h3>Accessible design</h3><p>Simple buttons, local languages and feedback.</p></div>
+</div></section>
+</main>
+<footer id="team"><div class="w">
+<h2>Less waste, more meals, better coordination.</h2>
+<p>Our vision: make food donation simple, safe and accessible to everyone.</p><br>
+<p><strong>Team:</strong> Ruturaj Bhosale, Ayush Dubal, Yash Buchade</p>
+<p>CIA-1 design thinking project</p>
+</div></footer>
+
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyA4NDKPlOavmY1QvYLj4bHtzE4L-rdrs-4",authDomain:"food-rescue-cda4f.firebaseapp.com",projectId:"food-rescue-cda4f",storageBucket:"food-rescue-cda4f.firebasestorage.app",messagingSenderId:"403650366847",appId:"1:403650366847:web:74a600dc63746b391fde4a"};
+const ready=firebaseConfig.apiKey!=="PASTE_HERE";
+let auth,db,unsub=null,prev=null,signup=true;
+if(ready){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}
+window.show=show;window.out=out;
+let lang='en';try{lang=localStorage.getItem('lang')==='hi'?'hi':'en'}catch(e){}
+const H={'Registered NGOs':'पंजीकृत एनजीओ','No NGO registered yet.':'अभी कोई एनजीओ पंजीकृत नहीं।','Volunteers':'स्वयंसेवक','Less waste, more meals.':'कम बर्बादी, ज़्यादा भोजन।','Create your account':'अपना खाता बनाएँ','Welcome back':'वापसी पर स्वागत है','Donor':'दाता','Volunteer':'स्वयंसेवक','NGO':'एनजीओ','Email':'ईमेल','Your name':'आपका नाम','Password':'पासवर्ड','Create account':'खाता बनाएँ','Login':'लॉगिन','Already have an account? Login':'पहले से खाता है? लॉगिन करें','New here? Create account':'नए हैं? खाता बनाएँ','About the project':'प्रोजेक्ट के बारे में','Logout':'लॉगआउट','Back to login':'लॉगिन पर वापस',
+'Enter your email and password.':'ईमेल और पासवर्ड डालें।','Enter your name.':'अपना नाम डालें।','Account created! Now login.':'खाता बन गया! अब लॉगिन करें।','Wrong email or password.':'ईमेल या पासवर्ड गलत है।','This email is already registered.':'यह ईमेल पहले से पंजीकृत है।','Password needs 6+ characters.':'पासवर्ड कम से कम 6 अक्षर का हो।','Enter a valid email.':'सही ईमेल डालें।','Something went wrong. Try again.':'कुछ गड़बड़ हुई। फिर कोशिश करें।','This is not a {r} account.':'यह {r} का खाता नहीं है।',
+'Good morning':'सुप्रभात','Good afternoon':'नमस्कार','Good evening':'शुभ संध्या','Share surplus food with those in need':'ज़रूरतमंदों से बचा हुआ भोजन साझा करें','Pick up and deliver food on time':'समय पर भोजन उठाएँ और पहुँचाएँ','Receive food for your community':'अपने समुदाय के लिए भोजन प्राप्त करें','Home':'होम','Alerts':'अलर्ट','Help':'मदद',
+'Posted':'पोस्ट किया','In progress':'जारी','Delivered':'पहुँचाया','Available':'उपलब्ध','My requests':'मेरे अनुरोध','Received':'प्राप्त','Pickups':'पिकअप','On the way':'रास्ते में','Requested':'माँगा गया','Accepted':'स्वीकार','by':'द्वारा',
+'➕ Post surplus food':'➕ बचा भोजन पोस्ट करें','Post surplus food':'बचा भोजन पोस्ट करें','Food':'भोजन','Quantity':'मात्रा','Pickup location':'पिकअप की जगह','Collect before':'इससे पहले लें','Allergens':'एलर्जी','Post food':'भोजन पोस्ट करें','Please fill this':'यह भरें',
+'My donations':'मेरे दान','Available food':'उपलब्ध भोजन','Nearby pickups':'पास के पिकअप','My deliveries':'मेरी डिलीवरी','Nothing posted yet.':'अभी कुछ पोस्ट नहीं हुआ।','No food available yet.':'अभी कोई भोजन उपलब्ध नहीं।','No requests yet.':'अभी कोई अनुरोध नहीं।','No pickup requests yet.':'अभी कोई पिकअप अनुरोध नहीं।','No deliveries yet.':'अभी कोई डिलीवरी नहीं।',
+'Request this food':'यह भोजन माँगें','Confirm receipt':'प्राप्ति की पुष्टि करें','Accept pickup':'पिकअप स्वीकारें','Mark as delivered':'पहुँचाया दर्ज करें','Updates':'अपडेट','No updates yet.':'अभी कोई अपडेट नहीं।','How it works':'यह कैसे काम करता है','Donor posts safe surplus food.':'दाता सुरक्षित बचा भोजन पोस्ट करता है।','NGO requests the food.':'एनजीओ भोजन माँगता है।','Volunteer accepts the pickup.':'स्वयंसेवक पिकअप स्वीकारता है।','Food is collected and delivered.':'भोजन लिया और पहुँचाया जाता है।','NGO confirms receipt.':'एनजीओ प्राप्ति की पुष्टि करता है।','Share only fresh, untouched food and always mention allergens.':'केवल ताज़ा, अछूता भोजन साझा करें और एलर्जी ज़रूर लिखें।',
+'requested the food':'ने भोजन माँगा','accepted the pickup':'ने पिकअप स्वीकारा','posted the food':'ने भोजन पोस्ट किया','Food delivered':'भोजन पहुँचाया गया','NGO confirmed receipt':'एनजीओ ने प्राप्ति की पुष्टि की','Food posted':'भोजन पोस्ट हुआ','Could not save. Check your Firebase rules.':'सेव नहीं हो पाया। Firebase rules जाँचें।',
+'The problem':'समस्या','Extra food':'अतिरिक्त भोजन','Left over at hotels and events.':'होटलों और कार्यक्रमों में बच जाता है।','Missed meals':'छूटे भोजन','Many people still go without.':'कई लोग अब भी भूखे रहते हैं।','No connection':'कोई जुड़ाव नहीं','No easy way to coordinate.':'तालमेल का आसान तरीका नहीं।','5 Whys':'5 क्यों','Food is not collected in time':'भोजन समय पर नहीं उठता','Donors can’t find recipients':'दाताओं को ज़रूरतमंद नहीं मिलते','Contacts and needs are hard to get':'संपर्क और ज़रूरतें पता नहीं चलतीं','Messages are scattered':'संदेश बिखरे हुए हैं','No shared local system':'कोई साझा स्थानीय व्यवस्था नहीं','Root cause: no timely coordination platform.':'मूल कारण: समय पर तालमेल का कोई प्लेटफ़ॉर्म नहीं।',
+'Our design thinking process':'हमारी डिज़ाइन थिंकिंग प्रक्रिया','1. Empathise':'1. समझना','Understand donor and NGO needs.':'दाता और एनजीओ की ज़रूरतें समझें।','2. Define':'2. परिभाषित करना','Identify waste and coordination gaps.':'बर्बादी और तालमेल की कमियाँ पहचानें।','3. Ideate':'3. विचार करना','Plan a three-role food sharing app.':'तीन भूमिकाओं वाला भोजन-साझा ऐप सोचें।','4. Prototype':'4. प्रोटोटाइप','Sketch login screens and dashboards.':'लॉगिन स्क्रीन और डैशबोर्ड का स्केच बनाएँ।','5. Test (planned)':'5. परीक्षण (योजना)','Collect feedback and improve the app.':'फ़ीडबैक लेकर ऐप सुधारें।','Prepared so far: problem statement, empathy map, persona, user journey and fishbone diagram.':'अब तक तैयार: समस्या कथन, एम्पैथी मैप, पर्सोना, यूज़र जर्नी और फिशबोन डायग्राम।',
+'What the app will include':'ऐप में क्या होगा','Role-based login':'भूमिका-आधारित लॉगिन','Separate accounts and verified profiles.':'अलग खाते और सत्यापित प्रोफ़ाइल।','Listing and matching':'लिस्टिंग और मिलान','Quantity, location, food type and requests.':'मात्रा, जगह, भोजन का प्रकार और अनुरोध।','Maps and tracking':'मैप और ट्रैकिंग','Nearby matches, directions and delivery status.':'पास के मिलान, दिशा-निर्देश और डिलीवरी स्थिति।','Chat and alerts':'चैट और अलर्ट','Pickup updates and help for delays.':'पिकअप अपडेट और देरी में मदद।','Food safety':'भोजन सुरक्षा','Records of preparation time and allergens.':'बनाने का समय और एलर्जी का रिकॉर्ड।','Accessible design':'सुलभ डिज़ाइन','Simple buttons, local languages and feedback.':'सरल बटन, स्थानीय भाषाएँ और फ़ीडबैक।',
+'Less waste, more meals, better coordination.':'कम बर्बादी, ज़्यादा भोजन, बेहतर तालमेल।','Our vision: make food donation simple, safe and accessible to everyone.':'हमारा विज़न: भोजन दान को सरल, सुरक्षित और सबके लिए सुलभ बनाना।','Team:':'टीम:','CIA-1 design thinking project':'CIA-1 डिज़ाइन थिंकिंग प्रोजेक्ट'};
+const t=s=>lang==='hi'&&Object.hasOwn(H,s)?H[s]:s;
+function lm(m){
+  let r=m.match(/^(.*) \((NGO|Volunteer)\) (requested the food|accepted the pickup)$/);
+  if(r)return r[1]+' ('+t(r[2])+') '+t(r[3]);
+  r=m.match(/^Food posted by (.*)$/);
+  return r?r[1]+' '+t('posted the food'):t(m);
+}
+function applyStatic(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];
+  while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){
+    if(n.parentNode.closest('#panel,script,.toast'))continue;
+    if(n.__r===undefined)n.__r=n.nodeValue;
+    const k=n.__r.trim();
+    if(k&&Object.hasOwn(H,k))n.nodeValue=n.__r.replace(k,lang==='hi'?H[k]:k);
+  }
+}
+function lgs(){document.querySelectorAll('.lgs').forEach(c=>c.replaceChildren(...[['en','EN'],['hi','हिंदी']].map(([k,n])=>{const b=el('button',n,'lg');b.setAttribute('aria-pressed',k===lang);b.onclick=()=>setLang(k);return b})))}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;applyStatic();setMode(signup);pick();lgs();if(!$('app').hidden)draw()}
+const roles={Donor:'🏨',Volunteer:'🛵',NGO:'🏠'};
+const steps=['Posted','Requested','Accepted','Delivered','Received'];
+let role='Donor',user='',uid='',items=[],people=[],busy=false;
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=t(text);if(cls)e.className=cls;return e}
+function show(v){for(const id of ['login','app','about'])$(id).hidden=id!==v;scrollTo(0,0)}
+function pick(){$('roles').replaceChildren(...Object.keys(roles).map(r=>{const b=el('button');b.append(el('span',roles[r]),t(r));b.setAttribute('aria-pressed',r===role);b.onclick=()=>{role=r;pick()};return b}))}
+const msg=e=>t({'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'This email is already registered.','auth/weak-password':'Password needs 6+ characters.','auth/invalid-email':'Enter a valid email.'}[e.code]||'Something went wrong. Try again.');
+function setMode(v){signup=v;$('nm').hidden=!v;$('ttl').textContent=t(v?'Create your account':'Welcome back');$('go').textContent=t(v?'Create account':'Login');$('mode').textContent=t(v?'Already have an account? Login':'New here? Create account');$('err').textContent='';$('err').className=''}
+$('mode').onclick=()=>setMode(!signup);
+async function login(){
+  if(!ready){$('err').textContent=t('Paste your Firebase config in index.html first.');return}
+  const email=$('name').value.trim(),pw=$('pass').value;
+  if(!email||!pw){$('err').textContent=t('Enter your email and password.');return}
+  $('go').disabled=true;$('err').className='';busy=true;
+  try{
+    if(signup){
+      const n=$('fn').value.trim();
+      if(!n){$('err').textContent=t('Enter your name.');return}
+      const c=await createUserWithEmailAndPassword(auth,email,pw);
+      await setDoc(doc(db,'users',c.user.uid),{name:n,role});
+      await signOut(auth);setMode(false);$('err').className='ok';$('err').textContent=t('Account created! Now login.');return;
+    }else{
+      const c=await signInWithEmailAndPassword(auth,email,pw);
+      const u=await getDoc(doc(db,'users',c.user.uid));
+      if(!u.exists()||u.data().role!==role){await signOut(auth);$('err').textContent=t('This is not a {r} account.').replace('{r}',t(role));return}
+      user=u.data().name;uid=c.user.uid;
+    }
+    $('err').textContent='';tab='home';listen();show('app');
+  }catch(e){$('err').textContent=msg(e)}
+  finally{$('go').disabled=false;busy=false}
+}
+async function out(){unsub&&unsub();unsub=null;if(ready)await signOut(auth);items=[];people=[];fresh=true;setMode(false);show('login')}
+function listen(){
+  unsub&&unsub();let seen=null;
+  const u1=onSnapshot(collection(db,'donations'),snap=>{
+    items=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.donorUid).sort((a,b)=>(b.created||0)-(a.created||0));
+    if(seen&&items.some(x=>x.step===5&&seen[x.id]!==undefined&&seen[x.id]!==5&&[x.donorUid,x.ngoUid,x.volUid].includes(uid)))party();
+    seen=Object.fromEntries(items.map(x=>[x.id,x.step]));
+    const a=document.activeElement;
+    if(!(a&&a.tagName==='INPUT'&&$('app').contains(a)))draw();
+  });
+  const u2=onSnapshot(collection(db,'users'),snap=>{
+    people=snap.docs.map(x=>x.data());
+    const a=document.activeElement;
+    if(!(a&&a.tagName==='INPUT'&&$('app').contains(a)))draw();
+  },()=>{});
+  unsub=()=>{u1();u2()};
+}
+$('go').onclick=login;
+$('pass').onkeydown=e=>{if(e.key==='Enter')login()};
+function field(label,id,val){const l=el('label',label),i=el('input');i.id=id;i.value=val;l.append(i);return l}
+function act(text,fn){const b=el('button',text,'btn');b.onclick=fn;return b}
+const fail=()=>$('panel').append(el('p','Could not save. Check your Firebase rules.'));
+async function upd(x,n,patch,m){
+  try{await updateDoc(doc(db,'donations',x.id),{...patch,step:n,log:[m,...(x.log||[])]});toast('✅ '+lm(m))}catch(e){fail()}
+}
+async function post(){
+  const n={};
+  for(const k of ['food','qty','place','time','all']){const i=$(k);n[k]=i.value.trim();if(!n[k]){i.placeholder=t('Please fill this');i.focus();return}}
+  try{await addDoc(collection(db,'donations'),{...n,step:1,donor:user,donorUid:uid,created:Date.now(),log:['Food posted by '+user]});open=false;toast('✅ '+t('Food posted'));draw()}catch(e){fail()}
+}
+let tab='home',open=false,fresh=true;
+const icons=['📝','🤝','🛵','📦','✅'];
+const hint={Donor:'Share surplus food with those in need',Volunteer:'Pick up and deliver food on time',NGO:'Receive food for your community'};
+function draw(){
+  const p=$('panel');p.replaceChildren();
+  const hd=el('div','','hero2');
+  const h=new Date().getHours(),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('app').dataset.role=role;
+  hd.append(el('div',user.trim()[0].toUpperCase(),'avatar'),el('small',t(gr)+','),el('h2',user),el('span',roles[role]+' '+t(role),'chip'),el('p',hint[role]));
+  const b=el('div','','body'+(fresh?' fx':''));fresh=false;
+  if(tab==='home')home(b);else if(tab==='alerts')alerts(b);else help(b);
+  const bar=el('div','','bar');
+  for(const [k,ic,n] of [['home','🏠','Home'],['alerts','🔔','Alerts'],['help','💬','Help']]){const x=el('button');x.append(el('span',ic),t(n));x.setAttribute('aria-pressed',tab===k);x.onclick=()=>{tab=k;fresh=true;draw()};bar.append(x)}
+  if(b.classList.contains('fx'))[...b.children].forEach((c,i)=>c.style.animationDelay=i*.07+'s');
+  p.append(hd,b,bar);
+}
+function card(x,txt,fn){
+  const c=el('div','','ticket');
+  const top=el('div','','row'),q=el('div');
+  q.append(el('strong',x.food),el('small',x.qty+' · '+t('by')+' '+x.donor));
+  top.append(el('div','🍱','badge'),q,el('span',steps[x.step-1],'pill'));
+  const chips=el('div','','chips');chips.append(el('span','📍 '+x.place),el('span','⏰ '+x.time),el('span','⚠️ '+x.all));
+  const bar=el('div','','prog'),f=el('i');f.style.width=x.step*20+'%';bar.append(f);
+  c.append(top,chips,bar);
+  if(x.ngo||x.vol)c.append(el('small',[x.ngo&&t('NGO')+': '+x.ngo,x.vol&&t('Volunteer')+': '+x.vol].filter(Boolean).join(' · '),'muted'));
+  if(txt)c.append(act(txt,fn));
+  return c;
+}
+function toast(m){const t=el('div',m,'toast');document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function sec(b,title,list,mk,empty){b.append(el('h3',title,'sec'));if(list.length)b.append(...list.map(x=>mk(x)));else{const e=el('div','','empty');e.append(el('span','🌱'),el('p',empty));b.append(e)}}
+function tiles(b,a){const w=el('div','','tiles'),go=!calm&&b.classList.contains('fx');w.append(...a.map(([n,l])=>{const e=el('div'),nb=el('b',String(go?0:n));e.append(nb,el('span',l));if(go&&n){const t0=performance.now(),tick=now=>{const k=Math.min((now-t0)/700,1);nb.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}return e}));b.append(w)}
+function home(b){
+  const mine=items.filter(x=>x.donorUid===uid),myN=items.filter(x=>x.ngoUid===uid),myV=items.filter(x=>x.volUid===uid);
+  if(role==='Donor'){
+    tiles(b,[[mine.length,'Posted'],[mine.filter(x=>x.step<5).length,'In progress'],[mine.filter(x=>x.step===5).length,'Delivered']]);
+    const ngos=people.filter(x=>x.role==='NGO'),vols=people.filter(x=>x.role==='Volunteer');
+    const g=el('div','','reg'),ch=el('div','','chips');
+    ch.append(...ngos.slice(0,6).map(x=>el('span',x.name)));
+    if(ngos.length>6)ch.append(el('span','+'+(ngos.length-6)));
+    g.append(el('strong','🏠 '+t('Registered NGOs')+': '+ngos.length));
+    g.append(ngos.length?ch:el('small','No NGO registered yet.'));
+    g.append(el('small','🛵 '+t('Volunteers')+': '+vols.length));
+    b.append(g);
+    const c=el('div','','turn');
+    if(!open)c.append(act('➕ Post surplus food',()=>{open=true;draw()}));
+    else c.append(el('strong','Post surplus food'),field('Food','food','Veg pulao and dal'),field('Quantity','qty','40 meals'),field('Pickup location','place','College canteen'),field('Collect before','time','4:00 PM'),field('Allergens','all','Dairy'),act('Post food',post));
+    b.append(c);
+    sec(b,'My donations',mine,x=>card(x),'Nothing posted yet.');
+  }else if(role==='NGO'){
+    tiles(b,[[items.filter(x=>x.step===1).length,'Available'],[myN.filter(x=>x.step<5).length,'My requests'],[myN.filter(x=>x.step===5).length,'Received']]);
+    sec(b,'Available food',items.filter(x=>x.step===1),x=>card(x,'Request this food',()=>upd(x,2,{ngo:user,ngoUid:uid},user+' (NGO) requested the food')),'No food available yet.');
+    sec(b,'My requests',myN,x=>card(x,x.step===4?'Confirm receipt':'',()=>upd(x,5,{},'NGO confirmed receipt')),'No requests yet.');
+  }else{
+    tiles(b,[[items.filter(x=>x.step===2).length,'Pickups'],[myV.filter(x=>x.step===3).length,'On the way'],[myV.filter(x=>x.step>3).length,'Delivered']]);
+    sec(b,'Nearby pickups',items.filter(x=>x.step===2),x=>card(x,'Accept pickup',()=>upd(x,3,{vol:user,volUid:uid},user+' (Volunteer) accepted the pickup')),'No pickup requests yet.');
+    sec(b,'My deliveries',myV,x=>card(x,x.step===3?'Mark as delivered':'',()=>upd(x,4,{},'Food delivered')),'No deliveries yet.');
+  }
+}
+function alerts(b){
+  b.append(el('h3','Updates'));
+  const rel=role==='Donor'?items.filter(x=>x.donorUid===uid):items;
+  if(!rel.length){b.append(el('p','No updates yet.','muted'));return}
+  const u=el('ul','','tl');u.append(...rel.map(x=>el('li',x.food+': '+lm(x.log[0]))));b.append(u);
+}
+function help(b){
+  b.append(el('h3','How it works'));
+  const o=el('ol','','how');o.append(...['Donor posts safe surplus food.','NGO requests the food.','Volunteer accepts the pickup.','Food is collected and delivered.','NGO confirms receipt.'].map(x=>el('li',x)));
+  b.append(o,el('p','Share only fresh, untouched food and always mention allergens.','muted'));
+}
+function party(){if(calm)return;for(let i=0;i<24;i++){const c=el('span',['🍱','🎉','🥗','💚'][i%4],'c');c.style.left=Math.random()*92+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),3200)}}
+if(ready)onAuthStateChanged(auth,async u=>{
+  if(!u||busy)return;
+  try{const g=await getDoc(doc(db,'users',u.uid));if(!g.exists()||busy)return;role=g.data().role;user=g.data().name;uid=u.uid;tab='home';listen();show('app')}catch(e){}
+});
+lgs();applyStatic();setMode(signup);pick();
+if(!calm&&'IntersectionObserver'in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('#about h2,.grid>div,.why li,.root').forEach(e=>{e.classList.add('rv');e.style.setProperty('--d',[...e.parentNode.children].indexOf(e)%6*.12+'s');io.observe(e)});
+}
+</script>
+</body>
+</html>
