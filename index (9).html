@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebNexa | Website Development for Growing Businesses</title>
+<meta name="description" content="WebNexa builds business, e-commerce, portfolio and landing page websites that are fast and responsive. Building Your Digital Future.">
+<meta property="og:title" content="WebNexa | Building Your Digital Future">
+<meta property="og:description" content="Modern, fast and responsive websites for businesses.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231668ff'/><path d='M6 10l5 13 5-10 5 10 5-13' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WebNexa","slogan":"Building Your Digital Future"}</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#home" aria-label="WebNexa home">
+    <img src="logo.png" alt="WebNexa" onerror="this.nextElementSibling.hidden=false;this.remove()">
+    <span hidden>Web<b>Nexa</b></span>
+  </a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why us</a><a class="btn small" href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Your business deserves a website people remember</h1>
+    <p>WebNexa designs and builds fast, modern websites that help you look trusted and get enquiries. Building Your Digital Future.</p>
+    <div class="row"><a class="btn" href="#contact">Get Your Website</a><a class="btn ghost" href="#projects">See projects</a></div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="blk nav"></div><div class="blk banner"></div>
+    <div class="cols"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+    <div class="blk cta"></div>
+  </div>
+</section>
+
+<section id="about" class="split">
+  <h2>About WebNexa</h2>
+  <p class="lead">WebNexa is a modern web development brand that helps businesses build their online presence. We turn your idea into a clear, good-looking website that works on every screen, and we explain each step in plain language.</p>
+</section>
+
+<section id="services">
+  <h2>Our services</h2>
+  <div class="services">
+    <article class="glass"><h3>Business websites</h3><p>Present your services, location and contact details professionally.</p><a href="#contact" data-service="Business Website">Enquire</a></article>
+    <article class="glass"><h3>E-commerce websites</h3><p>Showcase products and take orders online.</p><a href="#contact" data-service="E-commerce Website">Enquire</a></article>
+    <article class="glass"><h3>Portfolio websites</h3><p>Show your work and skills in a personal space.</p><a href="#contact" data-service="Portfolio Website">Enquire</a></article>
+    <article class="glass"><h3>Landing page design</h3><p>One focused page for a product, offer or campaign.</p><a href="#contact" data-service="Landing Page">Enquire</a></article>
+    <article class="glass"><h3>Website redesign</h3><p>Give an old site a faster, mobile-friendly new look.</p><a href="#contact" data-service="Website Redesign">Enquire</a></article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Our projects</h2>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="why" class="split">
+  <h2>Why choose WebNexa</h2>
+  <dl>
+    <div><dt>Modern design</dt><dd>A look made for your brand, not a copied template.</dd></div>
+    <div><dt>Responsive layouts</dt><dd>Comfortable on phone, tablet and desktop.</dd></div>
+    <div><dt>Fast performance</dt><dd>Lightweight code so visitors don’t wait.</dd></div>
+    <div><dt>Professional support</dt><dd>Help with changes and questions after launch.</dd></div>
+  </dl>
+</section>
+
+<section id="contact" class="split">
+  <div>
+    <h2>Let’s build your website</h2>
+    <p>Tell us what you need. Your message opens in WhatsApp, ready to send.</p>
+    <div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" id="ig" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <form id="form" class="glass">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone or email<input name="reach" required></label>
+    <label>Service<select name="service"><option>Business Website</option><option>E-commerce Website</option><option>Portfolio Website</option><option>Landing Page</option><option>Website Redesign</option></select></label>
+    <label>About your project<textarea name="message" rows="4" required></textarea></label>
+    <button class="btn">Send on WhatsApp</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span>© <span id="year"></span> WebNexa. Building Your Digital Future.</span><a href="#home">Back to top</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
