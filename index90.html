@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebNexa | Website Development for Growing Businesses</title>
+<meta name="description" content="WebNexa builds business, e-commerce, portfolio and landing page websites that are fast and responsive. Building Your Digital Future.">
+<meta property="og:title" content="WebNexa | Building Your Digital Future">
+<meta property="og:description" content="Modern, fast and responsive websites for businesses.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231668ff'/><path d='M6 10l5 13 5-10 5 10 5-13' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--blue:#1668ff;--cyan:#38d5ff;--text:#eef4ff;--mute:#93a4c3;--line:rgba(90,150,255,.22);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:var(--cyan);text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,h3,.logo,dt{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.3rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em;background:linear-gradient(120deg,#fff 35%,#6aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.02em;margin-bottom:1.5rem}
+p,dd{color:var(--mute);max-width:62ch}
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.8rem max(1.2rem,calc((100% - 1160px)/2));background:rgba(0,0,0,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{color:#fff;font-size:1.35rem;font-weight:800}.logo b{color:var(--blue)}.logo img{height:40px;display:block}
+nav{display:flex;gap:1.8rem;align-items:center}nav a{color:var(--text)}nav a:not(.btn):hover,nav a.active:not(.btn){color:var(--cyan)}
+#menu{display:none;background:none;border:1px solid var(--line);color:#fff;padding:.4rem .9rem;border-radius:8px}
+section{max-width:1160px;margin:auto;padding:6rem 1.2rem}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.hero p{font-size:1.1rem;margin:1.4rem 0}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-block;border:1px solid transparent;border-radius:10px;padding:.8rem 1.5rem;font:600 .95rem Inter,sans-serif;color:#fff;background:linear-gradient(120deg,#0b4fe0,var(--blue));cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(22,104,255,.55)}
+.btn.ghost{background:transparent;border-color:var(--line)}.btn.small{padding:.45rem 1.1rem}
+.glass{background:linear-gradient(150deg,rgba(40,100,220,.14),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px)}
+.mock{border:1px solid var(--line);border-radius:18px;padding:1.1rem;background:#030814;box-shadow:0 30px 90px rgba(22,104,255,.3)}
+.dots{display:flex;gap:6px;margin-bottom:1rem}.dots i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.blk{height:80px;border-radius:8px;background:linear-gradient(120deg,#0b2b6b,#1668ff55);animation:build .8s both}
+.blk.nav{height:18px;animation-delay:.2s}.banner{height:140px;margin:10px 0;animation-delay:.6s}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cols .blk{animation-delay:1s}
+.blk.cta{height:36px;width:45%;margin:12px auto 0;background:var(--cyan);animation-delay:1.4s}
+@keyframes build{from{opacity:0;transform:translateY(24px) scale(.9);filter:blur(6px)}}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start}
+.lead{font-size:1.3rem;color:var(--text)}
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.services article{grid-column:span 2;padding:1.7rem;transition:transform .3s,border-color .3s}
+.services article:nth-child(-n+2){grid-column:span 3}
+.services article:hover,.card:hover{transform:translateY(-6px);border-color:var(--blue)}
+h3{margin-bottom:.6rem}.services p{margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.card{overflow:hidden;transition:transform .3s,border-color .3s}
+.shot{height:170px;display:grid;place-items:center;font:700 1.5rem Sora,sans-serif;text-align:center;padding:1rem;background:radial-gradient(circle at 30% 20%,#1668ff,#020a20 70%);background-size:cover}
+.card div.body{padding:1.4rem}.card .btn{margin-top:1rem}
+dl div{padding:1.2rem 0;border-bottom:1px solid var(--line)}dt{font-size:1.15rem;font-weight:700}
+form{padding:1.6rem;display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-size:.9rem}
+input,select,textarea{width:100%;background:#050b18;border:1px solid var(--line);border-radius:8px;padding:.75rem;color:#fff;font:inherit}
+footer{border-top:1px solid var(--line);padding:2rem 1.2rem;max-width:1160px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--mute)}
+@media(max-width:860px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1.5rem;background:#02050d}
+ nav.open{display:flex}
+ .hero,.split{grid-template-columns:1fr}.hero{padding-top:8rem}
+ .services{grid-template-columns:1fr}.services article,.services article:nth-child(n){grid-column:auto}
+ section{padding-block:4rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.try{margin-bottom:.8rem;color:var(--mute)}
+#bizGo{margin-top:1rem}
+.banner{display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;padding:.5rem}
+.banner strong{font:700 1.5rem Sora,sans-serif}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.steps li{padding:1.6rem;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 2.4rem Sora,sans-serif;color:var(--blue)}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+summary{cursor:pointer;font-weight:600}details p{margin-top:.6rem}
+#float{position:fixed;right:1rem;bottom:1rem;z-index:9;border-radius:99px}
+footer{padding-bottom:5.5rem}
+#admin{margin:auto;width:min(94vw,520px);padding:1.4rem;background:#030814;color:var(--text)}#admin::backdrop{background:rgba(0,0,0,.75)}#admin form{padding:0}
+
+/* richer, less slide-like layout */
+.logo{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hero{min-height:0;padding-top:8rem;padding-bottom:4rem;position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:110%;z-index:-1;background:radial-gradient(50% 45% at 75% 35%,rgba(22,104,255,.45),transparent 70%),radial-gradient(35% 35% at 20% 70%,rgba(56,213,255,.18),transparent 70%);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(-4%,3%) scale(1.08)}}
+.mock{transition:transform .2s}
+section:not(.hero){padding-top:4rem;padding-bottom:4rem}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#03102e,#0b3fb0,#03102e);padding:.8rem 0;white-space:nowrap}
+.ticker div{display:inline-flex;animation:run 30s linear infinite}
+.ticker span{font:700 1.1rem Sora,sans-serif;padding:0 1.8rem}
+@keyframes run{to{transform:translateX(-50%)}}
+.services article,.card,.steps li{background-image:radial-gradient(260px at var(--x,100%) var(--y,0%),rgba(40,125,255,.32),transparent),linear-gradient(150deg,rgba(40,100,220,.16),rgba(255,255,255,.02))}
+.services article:first-child{background-color:#07215c}
+dialog#lock{margin:auto;width:min(90vw,340px);padding:1.4rem;background:#030814;color:var(--text)}
+#lock::backdrop{background:rgba(0,0,0,.75)}#lock form{padding:0}
+html{overflow-x:clip}main{overflow:clip}.hero>*{min-width:0}
+/* compact: swipe rows and 2-column blocks to cut scrolling */
+section:not(.hero){padding-top:2.5rem;padding-bottom:2.5rem}
+h2{margin-bottom:1rem}.split{gap:1.2rem}
+.services,.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding:6px 0 12px}
+.services article,.services article:nth-child(n),.card{flex:0 0 min(78%,320px);scroll-snap-align:start}
+.steps,dl{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.steps li{padding:1rem}.steps li::before{font-size:1.5rem}
+.steps p,dd{font-size:.88rem;line-height:1.5}
+dl div{padding:.9rem;border:1px solid var(--line);border-radius:12px}dt{font-size:.98rem}
+details{padding:.7rem 0}.lead{font-size:1.05rem}.shot{height:120px}
+@media(max-width:860px){
+ .hero{padding-top:6rem;padding-bottom:2rem;gap:1.5rem}.hero p{font-size:1rem;margin:1rem 0}
+ .mock .cols,.blk.cta,.dots{display:none}.blk.banner{height:90px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WebNexa","slogan":"Building Your Digital Future"}</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#home" aria-label="WebNexa home">
+    <img src="logo.png" alt="WebNexa" onerror="this.nextElementSibling.hidden=false;this.remove()">
+    <span hidden>Web<b>Nexa</b></span>
+  </a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why us</a><a class="btn small" href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Your business deserves a website people remember</h1>
+    <p>WebNexa designs and builds fast, modern websites that help you look trusted and get enquiries. Building Your Digital Future.</p>
+    <div class="row"><a class="btn" href="#contact">Get Your Website</a><a class="btn ghost" href="#projects">See projects</a></div>
+  </div>
+  <div><label class="try">Type your business name and preview it<input id="biz" maxlength="28" placeholder="e.g. Sharma Sweets"></label>
+  <div class="mock">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="blk nav"></div><div class="blk banner"><strong id="bizOut" aria-live="polite">Your Business</strong></div>
+    <div class="cols"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+    <div class="blk cta"></div>
+  </div>
+  <a class="btn small" id="bizGo" href="#contact">I want this website</a></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>Business websites</span><span>Online stores</span><span>Portfolios</span><span>Landing pages</span><span>Redesigns</span><span>Business websites</span><span>Online stores</span><span>Portfolios</span><span>Landing pages</span><span>Redesigns</span><span>Business websites</span><span>Online stores</span><span>Portfolios</span><span>Landing pages</span><span>Redesigns</span><span>Business websites</span><span>Online stores</span><span>Portfolios</span><span>Landing pages</span><span>Redesigns</span></div></div>
+
+<section id="about" class="split">
+  <h2>About WebNexa</h2>
+  <p class="lead">WebNexa is a modern web development brand that helps businesses build their online presence. We turn your idea into a clear, good-looking website that works on every screen, and we explain each step in plain language.</p>
+</section>
+
+<section id="services">
+  <h2>Our services</h2>
+  <div class="services">
+    <article class="glass"><h3>Business websites</h3><p>Present your services, location and contact details professionally.</p><a href="#contact" data-service="Business Website">Enquire</a></article>
+    <article class="glass"><h3>E-commerce websites</h3><p>Showcase products and take orders online.</p><a href="#contact" data-service="E-commerce Website">Enquire</a></article>
+    <article class="glass"><h3>Portfolio websites</h3><p>Show your work and skills in a personal space.</p><a href="#contact" data-service="Portfolio Website">Enquire</a></article>
+    <article class="glass"><h3>Landing page design</h3><p>One focused page for a product, offer or campaign.</p><a href="#contact" data-service="Landing Page">Enquire</a></article>
+    <article class="glass"><h3>Website redesign</h3><p>Give an old site a faster, mobile-friendly new look.</p><a href="#contact" data-service="Website Redesign">Enquire</a></article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Our projects</h2>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="why" class="split">
+  <h2>Why choose WebNexa</h2>
+  <dl>
+    <div><dt>Modern design</dt><dd>A look made for your brand, not a copied template.</dd></div>
+    <div><dt>Responsive layouts</dt><dd>Comfortable on phone, tablet and desktop.</dd></div>
+    <div><dt>Fast performance</dt><dd>Lightweight code so visitors don’t wait.</dd></div>
+    <div><dt>Professional support</dt><dd>Help with changes and questions after launch.</dd></div>
+  </dl>
+</section>
+
+<section id="process">
+  <h2>How it works</h2>
+  <ol class="steps"><li class="glass"><h3>Tell us</h3><p>Share your business and what you need.</p></li><li class="glass"><h3>Design</h3><p>You see the look and suggest changes.</p></li><li class="glass"><h3>Build</h3><p>We develop it and test it on different screens.</p></li><li class="glass"><h3>Launch</h3><p>Your website goes live.</p></li></ol>
+</section>
+
+<section id="faq" class="split">
+  <h2>Questions people ask</h2>
+  <div><details><summary>How much will my website cost?</summary><p>It depends on the pages and features you need. Send us your requirement and we will share a quote.</p></details><details><summary>How long will it take?</summary><p>That depends on the size of the project. We agree on a timeline with you before starting.</p></details><details><summary>What do I need to provide?</summary><p>Your business name, logo, photos, contact details and a short note about what you offer.</p></details><details><summary>Can you redesign my current website?</summary><p>Yes. Share the link and tell us what you want to improve.</p></details></div>
+</section>
+
+<section id="contact" class="split">
+  <div>
+    <h2>Let’s build your website</h2>
+    <p>Tell us what you need. Your message opens in WhatsApp, ready to send.</p>
+    <div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" id="ig" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <form id="form" class="glass">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone or email<input name="reach" required></label>
+    <label>Service<select name="service"><option>Business Website</option><option>E-commerce Website</option><option>Portfolio Website</option><option>Landing Page</option><option>Website Redesign</option></select></label>
+    <label>About your project<textarea name="message" rows="4" required></textarea></label>
+    <button class="btn">Send on WhatsApp</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span>© <span id="year"></span> WebNexa. Building Your Digital Future.</span><a href="#home">Back to top</a></footer>
+<a id="float" class="btn" target="_blank" rel="noopener">WhatsApp us</a>
+<dialog id="lock" class="glass"><form id="lockForm">
+  <label>Password<input id="pass" type="password" autocomplete="off"></label>
+  <p id="lockMsg" role="status"></p>
+  <button class="btn">Open</button><button class="btn ghost" type="button" id="lockClose">Cancel</button>
+</form></dialog>
+<dialog id="admin" class="glass">
+  <form method="dialog">
+    <h3>Edit website</h3>
+    <label>WhatsApp number<input id="aWa" inputmode="numeric"></label>
+    <label>Instagram link<input id="aIg"></label>
+    <label>Projects, one per line: name | type | demo link | image file<textarea id="aPr" rows="6"></textarea></label>
+    <button class="btn" id="aSave" type="button">Download new data.js</button>
+    <button class="btn ghost">Close</button>
+  </form>
+</dialog>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+var CONFIG = {
+  whatsapp: "910000000000", // country code + number, digits only
+  instagram: "https://instagram.com/your_webnexa_handle"
+};
+// Add your live link in "demo" and a screenshot file in "image".
+var PROJECTS = [
+  { name: "VK Traders Billing", type: "Billing and inventory web app", demo: "", image: "" },
+  { name: "Vortex Gaming", type: "Gaming zone booking website", demo: "", image: "" },
+  { name: "Food Rescue Connect", type: "College concept project (design thinking)", demo: "", image: "" }
+];
+// ==================================
+</script>
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+$("#wa").href = wa("Hi WebNexa, I want a website.");
+$("#ig").href = CONFIG.instagram;
+$("#year").textContent = new Date().getFullYear();
+
+$("#grid").innerHTML = PROJECTS.map(p => `
+  <article class="card glass">
+    <div class="shot" ${p.image ? `style="background-image:url('${p.image}')"` : ""}>${p.image ? "" : p.name}</div>
+    <div class="body"><h3>${p.name}</h3><p>${p.type}</p>
+    <a class="btn small" target="_blank" rel="noopener" href="${p.demo || wa("Hi WebNexa, can I see a demo of " + p.name + "?")}">${p.demo ? "Live demo" : "Request demo"}</a></div>
+  </article>`).join("");
+
+const menu = $("#menu"), nav = $("#nav");
+const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+menu.onclick = () => setMenu(!nav.classList.contains("open"));
+nav.onclick = e => { if (e.target.closest("a")) setMenu(false); };
+document.querySelectorAll("[data-service]").forEach(a => a.onclick = () => $("#form").service.value = a.dataset.service);
+
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section").forEach(s => spy.observe(s));
+
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  window.open(wa(`Hi WebNexa!\nName: ${d.name}\nContact: ${d.reach}\nService: ${d.service}\nProject: ${d.message}`), "_blank");
+  $("#status").textContent = "Opening WhatsApp. Press send there to complete your enquiry.";
+};
+
+// Live business name preview
+$("#float").href = wa("Hi WebNexa, I want a website.");
+$("#biz").oninput = e => $("#bizOut").textContent = e.target.value.trim() || "Your Business";
+$("#bizGo").onclick = () => {
+  const name = $("#biz").value.trim();
+  if (name) $("#form").message.value = `I want a website for ${name}.`;
+};
+
+// Animated network background
+const c = $("#bg"), x = c.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let dots = [];
+function size() {
+  c.width = innerWidth; c.height = innerHeight;
+  dots = Array.from({ length: Math.min(70, innerWidth / 18 | 0) }, () =>
+    ({ x: Math.random() * c.width, y: Math.random() * c.height, vx: Math.random() - .5, vy: Math.random() - .5 }));
+}
+function draw() {
+  x.clearRect(0, 0, c.width, c.height);
+  dots.forEach((a, i) => {
+    a.x += a.vx * .4; a.y += a.vy * .4;
+    if (a.x < 0 || a.x > c.width) a.vx *= -1;
+    if (a.y < 0 || a.y > c.height) a.vy *= -1;
+    x.fillStyle = "#2f7bff"; x.fillRect(a.x, a.y, 2, 2);
+    dots.slice(i + 1).forEach(b => {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) { x.strokeStyle = `rgba(30,110,255,${(1 - d / 130) * .35})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    });
+  });
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener("resize", () => { size(); if (still) draw(); });
+size(); draw();
+
+// Glow follows the pointer on cards, and the hero preview tilts
+document.querySelectorAll(".glass").forEach(el => el.addEventListener("pointermove", e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--x", e.clientX - r.left + "px");
+  el.style.setProperty("--y", e.clientY - r.top + "px");
+}));
+const mock = $(".mock");
+if (!still) addEventListener("pointermove", e => {
+  if (e.pointerType === "mouse") mock.style.transform = `perspective(900px) rotateY(${(e.clientX / innerWidth - .5) * 12}deg) rotateX(${(.5 - e.clientY / innerHeight) * 8}deg)`;
+});
+</script>
+<script>
+// Tap the logo 5 times to open. This password is visible in the code, so it only hides the panel.
+const PASSWORD = "webnexa9307";
+let taps = 0, timer;
+const openLock = () => {
+  $("#pass").value = $("#lockMsg").textContent = "";
+  $("#lock").showModal();
+};
+if (location.hash === "#admin") openLock();
+addEventListener("hashchange", () => { if (location.hash === "#admin") openLock(); });
+document.querySelector(".logo").addEventListener("click", e => {
+  e.preventDefault();
+  scrollTo({ top: 0 });
+  clearTimeout(timer);
+  timer = setTimeout(() => taps = 0, 1500);
+  if (++taps < 5) return;
+  taps = 0;
+  openLock();
+});
+$("#lockClose").onclick = () => $("#lock").close();
+$("#lockForm").onsubmit = e => {
+  e.preventDefault();
+  if ($("#pass").value !== PASSWORD) return $("#lockMsg").textContent = "Wrong password. Try again.";
+  $("#lock").close();
+  $("#aWa").value = CONFIG.whatsapp;
+  $("#aIg").value = CONFIG.instagram;
+  $("#aPr").value = PROJECTS.map(p => [p.name, p.type, p.demo, p.image].join(" | ")).join("\n");
+  $("#admin").showModal();
+};
+$("#aSave").onclick = () => {
+  const config = { whatsapp: $("#aWa").value.replace(/\D/g, ""), instagram: $("#aIg").value.trim() };
+  const projects = $("#aPr").value.split("\n").filter(l => l.trim()).map(line => {
+    const [name = "", type = "", demo = "", image = ""] = line.split("|").map(v => v.trim());
+    return { name, type, demo, image };
+  });
+  const code = `CONFIG = ${JSON.stringify(config, null, 2)};\nPROJECTS = ${JSON.stringify(projects, null, 2)};\n`;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+  link.download = "data.js";
+  link.click();
+};
+</script>
+</body>
+</html>
